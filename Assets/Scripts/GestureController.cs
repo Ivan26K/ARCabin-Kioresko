@@ -15,6 +15,7 @@ public class GestureController : MonoBehaviour
     [SerializeField] Camera arCamera;
     [SerializeField] PlacementIndicator planeRaycaster;
     [SerializeField] SelectionManager selection;
+    [SerializeField] PlacementController placement;
     [SerializeField] float minScale = 0.2f;
     [SerializeField] float maxScale = 3f;
     [SerializeField] float multiTapDelay = 0.3f;
@@ -68,7 +69,14 @@ public class GestureController : MonoBehaviour
     void RegisterTap(Vector2 screenPosition)
     {
         var target = ObjectAt(screenPosition);
-        if (!target) { pendingTaps = 0; return; }
+        if (!target)
+        {
+            pendingTaps = 0;
+            // тап по порожньому місцю – розмістити вибраний об'єкт
+            if (!placement) placement = FindAnyObjectByType<PlacementController>();
+            if (placement) placement.PlaceAtScreen(screenPosition);
+            return;
+        }
         if (target != tapTarget) pendingTaps = 0;
         tapTarget = target;
         pendingTaps++;

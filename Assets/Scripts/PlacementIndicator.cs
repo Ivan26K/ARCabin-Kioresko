@@ -34,7 +34,11 @@ public class PlacementIndicator : MonoBehaviour
 
     public bool TryRaycastPlane(Vector2 screenPosition, out Pose pose)
     {
-        if (raycastManager.Raycast(screenPosition, hits, TrackableType.PlaneWithinPolygon))
+        // спершу точні межі площини, потім оцінені/нескінченні площини, потім feature points –
+        // так розміщення працює і на слабших камерах, де площина ще не «добудована»
+        if (raycastManager.Raycast(screenPosition, hits, TrackableType.PlaneWithinPolygon) ||
+            raycastManager.Raycast(screenPosition, hits, TrackableType.PlaneEstimated | TrackableType.PlaneWithinInfinity) ||
+            raycastManager.Raycast(screenPosition, hits, TrackableType.FeaturePoint))
         {
             pose = hits[0].pose;
             return true;
