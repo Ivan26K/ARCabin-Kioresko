@@ -1308,10 +1308,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacementController
   catalog:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 3940721068186863006, guid: 9ab8f4ba9d181a74a93c99b9d2a3a97e, type: 3}
+  - {fileID: 5293698635055454212, guid: 28e2d39318a1b1643868f48f0ffe8120, type: 3}
+  - {fileID: 3672003521104280768, guid: 3154b94870ef3b140ba1abfe438a7158, type: 3}
+  - {fileID: 11346512321208301, guid: 334a0917546cc6948bc49b2e34719eb3, type: 3}
   indicator: {fileID: 614333331}
   selection: {fileID: 614333330}
   placeButton: {fileID: 655660601}
